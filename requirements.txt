@@ -1,0 +1,62 @@
+# SEC RAG Application - Python Dependencies
+# ==========================================
+# 
+# Installation:
+#   python -m venv venv
+#   venv\Scripts\activate  # On Linux/macOS: source venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Python Version: 3.9+
+
+# Core Dependencies
+# -----------------
+
+# Data acquisition - SEC filing downloads (S1)
+datamule>=0.2.0
+
+# HTTP requests - XBRL CompanyFacts API (S6)
+requests>=2.31.0
+
+# Environment management - Secure credential handling (config.py)
+python-dotenv>=1.0.0
+
+# Machine Learning & NLP
+# ----------------------
+
+# Embeddings and semantic search (S8, S9)
+sentence-transformers>=2.2.2
+
+# Transformers for tokenization (S5, dependencies for sentence-transformers)
+transformers>=4.30.0
+
+# Numerical computing (S8, S9)
+numpy>=1.24.0
+
+# PyTorch (required by sentence-transformers, installed automatically)
+# torch>=2.0.0  # Uncomment if you need to specify version
+
+# Utilities
+# ---------
+
+# Progress bars for embedding generation (S8)
+tqdm>=4.65.0
+
+# Optional: Performance Optimization
+# -----------------------------------
+# Uncomment if you want faster CPU inference for embeddings
+# scikit-learn>=1.3.0  # Used by sentence-transformers for efficient similarity
+
+# Development & Testing (Optional)
+# ---------------------------------
+# Uncomment for development work
+# pytest>=7.4.0
+# black>=23.0.0
+# flake8>=6.0.0
+# mypy>=1.4.0
+
+# Notes:
+# ------
+# - All stages (S1-S9) use only Python standard library except where noted above
+# - sentence-transformers automatically installs: torch, transformers, scipy, scikit-learn
+# - No GPU required - all models run efficiently on CPU
+# - Total installation size: ~2-3GB (mostly PyTorch and transformer models)
